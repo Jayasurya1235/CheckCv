@@ -1,0 +1,32 @@
+# Node modules
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Vite build directories
+dist/
+dist-ssr/
+*.local
+
+# System/IDE config
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Temporary uploads (keeps uploads folder structure but ignores files inside)
+backend/uploads/*
+!backend/uploads/.gitkeep
