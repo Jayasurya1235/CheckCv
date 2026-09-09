@@ -6,7 +6,9 @@
   "type": "module",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js"
+    "dev": "nodemon server.js",
+    "build": "echo \"Preparing Amplify deployment bundle...\"",
+    "postbuild": "node postbuild.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

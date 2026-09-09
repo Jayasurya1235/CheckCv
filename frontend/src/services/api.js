@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
 /**
  * Sends a resume file to the backend Express server for scoring and analysis.
@@ -9,27 +9,32 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
  */
 export async function analyzeResume(file, targetPosition = null) {
   const formData = new FormData();
-  formData.append('resume', file);
-  
+  formData.append("resume", file);
+
   if (targetPosition) {
-    formData.append('targetPosition', targetPosition);
+    formData.append("targetPosition", targetPosition);
   }
 
   try {
     const response = await fetch(`${API_URL}/api/resume/analyze`, {
-      method: 'POST',
-      body: formData
+      method: "POST",
+      body: formData,
     });
 
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.message || `Server returned error status: ${response.status}`);
+      throw new Error(
+        data.message || `Server returned error status: ${response.status}`,
+      );
     }
 
     return data;
   } catch (error) {
-    console.error('API service error:', error);
-    throw new Error(error.message || 'Failed to connect to the analysis server. Please make sure the backend is running.');
+    console.error("API service error:", error);
+    throw new Error(
+      error.message ||
+        "Failed to connect to the analysis server. Please make sure the backend is running.",
+    );
   }
 }
